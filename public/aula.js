@@ -125,6 +125,8 @@ window.ROSA_AULA=(()=>{
       ['proyectos','pdi-proyectos','patitos-acuarela/proyecto.webp','Proyectos'],
       ['dias','pdi-dias','patitos-acuarela/calendario.webp','Días especiales'],
       ['otono','pdi-otono','symbols/1f342.png','Otoño'],
+      ['navidad','navidad','christmas/estrella.svg','Navidad'],
+      ['invierno','pdi-invierno','christmas/copo.svg','Invierno'],
       ['pizarra','pdi-pizarra','vocab-child/pencil.webp','Pizarra libre'],
       ['guiada','pdi-pizarra-guiada','brand/dino-lapiz.png','Pizarra guiada'],
       ['cronometro','pdi-cronometro','symbols/231b.png','Cronómetro'],
