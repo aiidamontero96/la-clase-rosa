@@ -183,7 +183,6 @@ function nav(){
   ['imprimibles','fichas','Fichas'],
   ['pdi','pdi','PDI'],
   ['navidad','christmas/estrella.svg','Navidad'],
-  ['pdi-invierno','christmas/copo.svg','Invierno'],
   ['dinosaurios','patitos-acuarela/dinosaurio-proyecto.webp','Proyecto'],
   ['cuentos','vocab-child/open-book.webp','Biblioteca Rosa'],
   ['asamblea-vero','vero','Asamblea Vero'],
@@ -231,7 +230,7 @@ function home(){
   ['emociones','emociones','Emociones'],
   ['numero','numero','Número y letra']
  ];
- return '<div class="patitos-home">'+ '<a class="xmas-home-link" href="#navidad"><span>✦ ESPECIAL NAVIDAD</span><strong>UN VIAJE LLENO DE MAGIA</strong><span>DESCUBRIR →</span></a>'+
+ return '<div class="patitos-home">'+
   '<section class="patitos-stage" aria-label="Bienvenida a la asamblea">'+
     '<div class="patitos-stage-content">'+
       '<p class="patitos-date">'+E(date.charAt(0).toUpperCase()+date.slice(1))+'</p>'+
