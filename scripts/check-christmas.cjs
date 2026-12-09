@@ -21,7 +21,7 @@ const root=new Node('body');root.innerHTML='<main id="contenido"></main>';
 const handlers={},events={},voice=[],pending=new Map();function listen(type,fn){(events[type]??=[]).push(fn);handlers[type]=e=>events[type].forEach(f=>f(e));}let clock=0,id=0;
 const document={activeElement:null,querySelector:s=>root.querySelector(s),querySelectorAll:s=>root.querySelectorAll(s),createElement:t=>new Node(t),addEventListener:listen,documentElement:new Node('html')};
 const location={hash:'#pdi-trineo'};
-const window={matchMedia:()=>({matches:false}),ROSA_AULA:{feedbackVoice:s=>voice.push(s),stopVoice(){}},addEventListener:listen};
+const window={matchMedia:()=>({matches:false}),ROSA_AULA:{feedbackVoice:s=>voice.push(s),stopVoice(){},pdiNav:()=>'<nav></nav>'},addEventListener:listen};
 const context=vm.createContext({window,document,location,setTimeout:(fn,delay)=>{pending.set(++id,{fn,at:clock+delay});return id;},clearTimeout:id=>pending.delete(id),console});
 vm.runInContext(fs.readFileSync('public/winter.js','utf8'),context);
 vm.runInContext(fs.readFileSync('public/christmas.js','utf8'),context);const C=window.ROSA_CHRISTMAS;
@@ -46,7 +46,7 @@ for(const [level,l]of Object.entries(C.levels)){
 render('pdi-trineo');click('start','facil');click('motion');for(let i=0;i<3;i++){click('answer',sum());drain();}assert(document.querySelector('.xmas-finish'),'Reduced motion completes the same route');
 
 render('pdi-invierno');const W=window.ROSA_WINTER;
-assert.equal(W.sections.length,8);assert.equal(Object.keys(W.activities).length,7);assert(!W.activities.tiempo&&!W.activities.fiestas);assert.equal(W.sections.flatMap(x=>x[1]).length,32);
+assert.equal(document.querySelectorAll('.pdi-catalog-card').length,8,'Winter uses the shared catalog with eight cards');assert(!document.querySelector('.winter-intro'));assert.equal(W.sections.length,8);assert.equal(Object.keys(W.activities).length,7);assert(!W.activities.tiempo&&!W.activities.fiestas);assert.equal(W.sections.flatMap(x=>x[1]).length,32);
 for(const [,items]of W.sections)for(const [label,file]of items){if(!file.startsWith('color-')&&file!=='snow-real')assert(fs.existsSync('public/assets/christmas/'+file+'.webp'),label+' asset missing');}
 function winterClick(action,value){const el=document.querySelectorAll('[data-winter="'+action+'"]').find(n=>value===undefined||n.dataset.value===String(value));assert(el,action+' '+value);handlers.click({target:el});}
 winterClick('vocab');for(let p=0;p<W.sections.length;p++){assert.equal(document.querySelectorAll('.winter-cards button').length,4);for(let i=0;i<4;i++){winterClick('reveal',i);assert(document.querySelectorAll('.winter-cards strong')[i].textContent===W.sections[p][1][i][0]);}if(p<7)winterClick('next');}
