@@ -234,7 +234,7 @@ function home(){
     '<div class="patitos-stage-content">'+
       '<p class="patitos-date">'+E(date.charAt(0).toUpperCase()+date.slice(1))+'</p>'+
       '<h1><span>BUENOS DÍAS</span><span>MIS PATITOS</span></h1>'+
-      '<button type="button" class="button patitos-start" data-action="start-assembly">Iniciar asamblea</button>'+
+      '<button type="button" class="button patitos-start" data-action="routine" data-value="encargado">Iniciar asamblea</button>'+
     '</div>'+
   '</section>'+
   '<section class="patitos-steps" aria-label="Rutinas de la asamblea">'+
@@ -568,7 +568,7 @@ function projectionRender(){window.ROSA_DINO_ROUTE?.unmount();const p=state.proj
  else if(p.kind==='palabra-imagen'&&n>=5&&!p.payload?.assemblyGalaxy){body='<section class="pdi-word-picture-finish"><span class="pdi-word-picture-finish-count">5 / 5</span><div class="pdi-word-picture-finish-planet" aria-hidden="true"><i></i><i></i><i></i></div><h2>5 RONDAS COMPLETADAS</h2></section>';foot=btn('VOLVER A JUGAR','word-picture-restart');}
  else if(p.kind==='talla-calabaza'){body=window.ROSA_PUMPKIN.markup();foot='';}
  else if(custom){body=custom.body;foot=custom.foot;}
- else if(extra){p.customSpeech=p.kind==='palabra-imagen'?' ':p.kind==='nombre-letras'?'¿Cuántas letras tiene este nombre?':extra.prompt;p.explanation=extra.explanation;body='<h2>'+E(extra.prompt)+'</h2>'+extra.visual+(extra.needsReveal?btn(p.kind==='nombre-falta'?'Ya miramos. Tapar un nombre':'Ya miramos. Tapar los dibujos','hide-piece','','secondary'):choices(extra.options,extra.answer));foot=p.kind==='palabra-imagen'?(p.payload?.assemblyGalaxy?'<button type="button" data-action="projection-next"'+(p.answered?'':' disabled')+'>LETRA PROTAGONISTA →</button>':btn(n===4?'TERMINAR':'SIGUIENTE · '+(n+2)+' / 5','projection-next')):next;}
+ else if(extra){p.customSpeech=p.kind==='palabra-imagen'?' ':p.kind==='nombre-letras'?'¿Cuántas letras tiene este nombre?':(extra.speech||extra.prompt);p.explanation=extra.explanation;body='<h2>'+E(extra.prompt)+'</h2>'+extra.visual+(p.kind==='consonante-inicial'?'<div class="consonant-reveal">'+(p.wordRevealed?'<strong class="pdi-word">'+E(extra.word)+'</strong>':'')+btn(p.wordRevealed?'OCULTAR PALABRA':'DESVELAR PALABRA','consonant-reveal','','secondary')+'</div>':'')+(extra.needsReveal?btn(p.kind==='nombre-falta'?'Ya miramos. Tapar un nombre':'Ya miramos. Tapar los dibujos','hide-piece','','secondary'):choices(extra.options,extra.answer));foot=p.kind==='palabra-imagen'?(p.payload?.assemblyGalaxy?'<button type="button" data-action="projection-next"'+(p.answered?'':' disabled')+'>LETRA PROTAGONISTA →</button>':btn(n===4?'TERMINAR':'SIGUIENTE · '+(n+2)+' / 5','projection-next')):next;}
  else if(p.kind==='nombre-escribe'){
    if(p.nameRound!==n){p.nameRound=n;p.hidden=false;p.nameBuild=[];p.nameUsed=[];p.nameMessage='';p.nameWrongIndex=null;p.answered=false;}
    const student=nameStudent(p),upper=student.toLocaleUpperCase('es-ES'),letters=[...upper.replace(/\s/g,'')],shift=n%letters.length,bank=[...letters.map((letter,index)=>({letter,index}))];bank.push(...bank.splice(0,shift));
@@ -971,6 +971,7 @@ document.addEventListener('click',event=>{const target=event.target.closest('[da
  else if(action==='story-close')closeProjector();
  else if(action==='projection-next')A.next();
  else if(action==='word-picture-restart'){const p=state.projection;if(p?.kind==='palabra-imagen'){p.round=0;p.payload={};p.answered=false;p.rewarded=false;projectionRender();}}
+ else if(action==='consonant-reveal'){const p=state.projection;if(p?.kind==='consonante-inicial'){p.wordRevealed=!p.wordRevealed;projectionRender();}}
  else if(action==='hide-piece'){state.projection.hidden=true;projectionRender();}
  else if(action==='hide-name-model'){state.projection.hidden=true;state.projection.nameBuild=[];state.projection.nameUsed=[];state.projection.nameMessage='';projectionRender();}
  else if(action==='name-letter'){const p=state.projection;if(!p||p.kind!=='nombre-escribe'||p.answered)return;const split=value.indexOf('|'),index=Number(value.slice(0,split)),letter=decodeURIComponent(value.slice(split+1)),target=[...nameStudent(p).toLocaleUpperCase('es-ES').replace(/\s/g,'')];if(p.nameUsed.includes(index))return;let voice='';if(letter===target[p.nameBuild.length]){p.nameWrongIndex=null;p.nameBuild.push(letter);p.nameUsed.push(index);p.nameMessage='¡Sí! Busca la siguiente letra.';voice='¡Muy bien! Busca la siguiente letra.';if(p.nameBuild.length===target.length){p.answered=true;p.nameMessage='¡Nombre completo!';voice=pdiPraiseVoice(p.round);window.ROSA_PDI_REWARD?.applause();window.ROSA_CLASSROOM?.burstConfetti?.();window.ROSA_PDI_REWARD?.confetti?.();}}else{p.nameWrongIndex=index;p.nameMessage='Esa no es la letra que sigue. Busca otra.';voice='Esa no es la letra que sigue. Busca otra.';}projectionRender();A.feedbackVoice(voice);}

@@ -424,7 +424,7 @@ window.ROSA_PDI = (() => {
       prompt='¿QUÉ PALABRA RIMA CON '+model[1]+'?';visual=level===4?'<div class="pdi-word">'+icon(model)+'</div>':pictureWord(model);answer=correct[1];options=available.slice(0,[2,3,4,4][level-1]).map(word=>option(word[1],icon(word)+(level===4?'':'<strong>'+word[1]+'</strong>')));explanation=model[1]+' Y '+correct[1]+' TERMINAN PARECIDO.';
     } else if(kind==='consonante-inicial'){
       const word=at(consonantWords,n),letters=[word[2],at(consonantWords,n+3)[2],at(consonantWords,n+5)[2],at(consonantWords,n+7)[2]];
-      prompt='¿POR QUÉ CONSONANTE EMPIEZA '+word[1]+'?';visual=level===4?'<div class="pdi-word">'+icon(word)+'</div>':pictureWord(word);answer=word[2];options=[...new Set(letters)].slice(0,[2,3,4,4][level-1]).map(letter=>option(letter,letter));explanation=word[1]+' EMPIEZA POR '+word[2]+'.';
+      prompt='¿POR QUÉ CONSONANTE EMPIEZA?';visual='<div class="pdi-word">'+icon(word)+'</div>';answer=word[2];options=[...new Set(letters)].slice(0,[2,3,4,4][level-1]).map(letter=>option(letter,letter));explanation=word[1]+' EMPIEZA POR '+word[2]+'.';
     } else if(kind==='intruso-categorias'){
       const group=at(categoryGroups,n),count=[2,3,4,4][level-1],shown=[...group.items.slice(0,count-1),group.odd];
       prompt=level===4?'¿CUÁL NO PERTENECE AL MISMO GRUPO?':'¿CUÁL NO PERTENECE AL GRUPO DE '+group.name+'?';visual=level===4?'':'<div class="pdi-category-label">'+group.name+'</div>';answer=group.odd[1];options=shown.map(entry=>option(entry[1],icon(entry)+(level===4?'':'<strong>'+entry[1]+'</strong>')));explanation=group.odd[1]+' NO PERTENECE AL GRUPO DE '+group.name+'.';
@@ -475,7 +475,7 @@ window.ROSA_PDI = (() => {
     // Change the correct button's location between turns, without moving it on a retry.
     const offset = kind==='palabra-imagen'?galaxyCard(n,payload).position%options.length:(n + Math.floor(n / 3)) % options.length;
     options = [...options.slice(offset), ...options.slice(0, offset)];
-    return {prompt, visual, options, answer:String(answer), explanation, needsReveal};
+    return {prompt, visual, options, answer:String(answer), explanation, needsReveal, ...(kind==='consonante-inicial'?{word:at(consonantWords,n)[1],speech:'¿POR QUÉ CONSONANTE EMPIEZA '+at(consonantWords,n)[1]+'?'}:{})};
   }
   return {games, round, whatIfPrompts, wordPictureCount:wordPictureVocabulary.length};
 })();
