@@ -29,3 +29,5 @@
 .xmas-progress{background:#f8e4ed;color:#80405a;border-bottom:1px solid #e4c4d2}.xmas-gift-total,.xmas-route>b{color:#9e4b6a}.xmas-route i{color:#b17a92;border-color:#c591a9}.xmas-route i:before{border-color:#d4aabc!important}.xmas-route i.done{background:#f6d8a8;color:#7a4050;border-color:#e1b06b}.xmas-motion{color:#8f4967;border-color:#c693ac}
 .xmas-world{background:#e8d8e6}.xmas-painted-sky{filter:brightness(1.38) saturate(.55)}.xmas-painted-sky:after{background:linear-gradient(#f8e5ee55,#fbeee122)}
 .xmas-flight-banner{background:#fff5e8ed;color:#854a5d;border-color:#dfbccc}.xmas-answers button{color:#884461;border-color:#d5a9bd}.xmas-help{background:#f9e6ef!important;color:#8a4260!important;border-color:#deb3c7!important}.xmas-help-overlay{background:#76506366}.xmas-help-panel header{background:#f8e5ed;color:#813d5b}.xmas-help-panel footer button,.xmas-finish button{background:#a43e65;color:white}
+
+.xmas-games-frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff9ef;z-index:2000}

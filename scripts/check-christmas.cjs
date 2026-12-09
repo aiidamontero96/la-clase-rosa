@@ -53,3 +53,7 @@ winterClick('vocab');for(let p=0;p<W.sections.length;p++){assert.equal(document.
 winterClick('hub');for(const [id,a]of Object.entries(W.activities)){winterClick('start',id);for(const q of a.qs){const wrong=q[2].find(x=>x!==q[1]);winterClick('answer',wrong);assert(document.querySelector('.winter-feedback').textContent.includes('PRUEBA'));winterClick('answer',q[1]);assert(document.querySelector('.winter-feedback').textContent.includes('MUY BIEN'));winterClick('advance');}assert(document.querySelector('.winter-end'));winterClick('hub');}
 console.log('PASS: silent game, hints hidden initially, separate help, 1500 sums, all deliveries and phases, 32 PDF vocabulary entries and seven complete winter activities.');
 console.log('LIMIT: DOM simulation; visual/touch verification remains for the classroom PDI.');
+
+render('navidad');assert.equal(document.querySelectorAll('.pdi-catalog-card').length,7);
+for(const id of ['factory','tree','rescue','memory','delivery','traffic']){render('pdi-navidad-'+id);const frame=document.querySelector('iframe');assert(frame);assert(frame.attrs.src.endsWith('&juego='+id));assert(frame.attrs.title);}
+console.log('PASS: seven Navidad cards and six independent game routes.');
