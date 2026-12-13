@@ -17,7 +17,7 @@
     'pdi-maquina-del-tiempo':{
       label:'LA MÁQUINA DEL TIEMPO',
       title:'LA MÁQUINA DEL TIEMPO NOS LLEVA A LOS DINOSAURIOS',
-      video:'video/dinosaurios/maquina-del-tiempo.mp4',
+      video:'video/dinosaurios/maquina-del-tiempo.mp4?rev=voz-corregida',
       poster:'video/dinosaurios/maquina-del-tiempo-poster.webp',
       aria:'VÍDEO DE LA MÁQUINA DEL TIEMPO'
     }
