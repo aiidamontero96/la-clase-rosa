@@ -13,6 +13,13 @@
       video:'video/dinosaurios/patio-dinosaurio.mp4',
       poster:'video/dinosaurios/patio-dinosaurio-poster.webp',
       aria:'VÍDEO DE NUESTRO PATIO'
+    },
+    'pdi-maquina-del-tiempo':{
+      label:'LA MÁQUINA DEL TIEMPO',
+      title:'LA MÁQUINA DEL TIEMPO NOS LLEVA A LOS DINOSAURIOS',
+      video:'video/dinosaurios/maquina-del-tiempo.mp4',
+      poster:'video/dinosaurios/maquina-del-tiempo-poster.webp',
+      aria:'VÍDEO DE LA MÁQUINA DEL TIEMPO'
     }
   };
   let active=null,lastRoute='pdi-proyectos';

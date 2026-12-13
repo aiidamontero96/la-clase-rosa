@@ -540,7 +540,7 @@ function isSchoolHoliday(date){
  const y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
  const fixed=[[0,1],[0,6],[1,28],[4,1],[9,12],[10,1],[11,6],[11,8]];
  if(fixed.some(([fm,fd])=>fm===m&&fd===d))return true;
- if((m===11&&d>=23)||(m===0&&d<=7))return true;
+ if((m===11&&d>=(y===2026?24:23))||(m===0&&d<=7))return true;
  if((m===5&&d>=23)||m===6||m===7||(m===8&&d===1))return true;
  const easter=easterSunday(y),start=new Date(easter);start.setDate(easter.getDate()-3);const end=new Date(easter);end.setDate(easter.getDate()+1);
  if(date>=start&&date<=end)return true;
@@ -569,7 +569,11 @@ function projectionRender(){window.ROSA_DINO_ROUTE?.unmount();const p=state.proj
  else if(p.kind==='palabra-imagen'&&n>=5&&!p.payload?.assemblyGalaxy){body='<section class="pdi-word-picture-finish"><span class="pdi-word-picture-finish-count">5 / 5</span><div class="pdi-word-picture-finish-planet" aria-hidden="true"><i></i><i></i><i></i></div><h2>5 RONDAS COMPLETADAS</h2></section>';foot=btn('VOLVER A JUGAR','word-picture-restart');}
  else if(p.kind==='talla-calabaza'){body=window.ROSA_PUMPKIN.markup();foot='';}
  else if(custom){body=custom.body;foot=custom.foot;}
- else if(extra){p.customSpeech=p.kind==='palabra-imagen'?' ':p.kind==='nombre-letras'?'¿Cuántas letras tiene este nombre?':(extra.speech||extra.prompt);p.explanation=extra.explanation;body='<h2>'+E(extra.prompt)+'</h2>'+extra.visual+(p.kind==='consonante-inicial'?'<div class="consonant-reveal">'+(p.wordRevealed?'<strong class="pdi-word">'+E(extra.word)+'</strong>':'')+btn(p.wordRevealed?'OCULTAR PALABRA':'DESVELAR PALABRA','consonant-reveal','','secondary')+'</div>':'')+(extra.needsReveal?btn(p.kind==='nombre-falta'?'Ya miramos. Tapar un nombre':'Ya miramos. Tapar los dibujos','hide-piece','','secondary'):choices(extra.options,extra.answer));foot=p.kind==='palabra-imagen'?(p.payload?.assemblyGalaxy?'<button type="button" data-action="projection-next"'+(p.answered?'':' disabled')+'>LETRA PROTAGONISTA →</button>':btn(n===4?'TERMINAR':'SIGUIENTE · '+(n+2)+' / 5','projection-next')):next;}
+ else if(extra){p.customSpeech=p.kind==='palabra-imagen'?' ':p.kind==='nombre-letras'?'¿Cuántas letras tiene este nombre?':(extra.speech||extra.prompt);p.explanation=extra.explanation;
+  const prompt=p.kind==='palabra-imagen'
+   ?'<span style="--word-length:'+extra.prompt.length+'">'+E(extra.prompt)+'</span>'
+   :E(extra.prompt);
+  body='<h2>'+prompt+'</h2>'+extra.visual+(p.kind==='consonante-inicial'?'<div class="consonant-reveal">'+(p.wordRevealed?'<strong class="pdi-word">'+E(extra.word)+'</strong>':'')+btn(p.wordRevealed?'OCULTAR PALABRA':'DESVELAR PALABRA','consonant-reveal','','secondary')+'</div>':'')+(extra.needsReveal?btn(p.kind==='nombre-falta'?'Ya miramos. Tapar un nombre':'Ya miramos. Tapar los dibujos','hide-piece','','secondary'):choices(extra.options,extra.answer));foot=p.kind==='palabra-imagen'?(p.payload?.assemblyGalaxy?'<button type="button" data-action="projection-next"'+(p.answered?'':' disabled')+'>LETRA PROTAGONISTA →</button>':btn(n===4?'TERMINAR':'SIGUIENTE · '+(n+2)+' / 5','projection-next')):next;}
  else if(p.kind==='nombre-escribe'){
    if(p.nameRound!==n){p.nameRound=n;p.hidden=false;p.nameBuild=[];p.nameUsed=[];p.nameMessage='';p.nameWrongIndex=null;p.answered=false;}
    const student=nameStudent(p),upper=student.toLocaleUpperCase('es-ES'),letters=[...upper.replace(/\s/g,'')],shift=n%letters.length,bank=[...letters.map((letter,index)=>({letter,index}))];bank.push(...bank.splice(0,shift));
